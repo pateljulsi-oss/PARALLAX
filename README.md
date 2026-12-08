@@ -1,43 +1,34 @@
-PARALLAX
+# PARALLAX
 
 See the scope. Spot the gaps. Align expectations.
 
 - Live Application: https://parallaxscope.netlify.app/
-- Backend API: https://parallax-backend-two.vercel.app/
 - GitHub Repository: https://github.com/pateljulsi-oss/PARALLAX
 
 PARALLAX is an evidence-driven project scope intelligence platform designed for freelancers and small web development teams. It transforms raw and ambiguous client inquiries into structured, verifiable requirements backed by exact source quotations.
 
 It identifies vague language, detects missing decisions, prioritizes clarification requirements, evaluates client replies without automatically accepting assumptions, and generates an editable Confirmed-only Project Brief.
 
----
+## Table of Contents
 
-Table of Contents
+1. [Product Overview and Core Principle](#product-overview-and-core-principle)
+2. [The Problem](#the-problem)
+3. [How It Works](#how-it-works)
+4. [Requirement Statuses](#requirement-statuses)
+5. [Decision Categories](#decision-categories)
+6. [Main Features](#main-features)
+7. [Technology Stack](#technology-stack)
+8. [System Architecture](#system-architecture)
+9. [Project Structure](#project-structure)
+10. [Run Locally](#run-locally)
+11. [Backend Setup](#backend-setup)
+12. [Frontend Setup](#frontend-setup)
+13. [Configuration](#configuration)
+14. [API Endpoints](#api-endpoints)
+15. [Tests and Production Build](#tests-and-production-build)
+16. [Deployment](#deployment)
 
-1. "Product Overview" (#product-overview-and-core-principle)
-2. "The Problem" (#the-problem)
-3. "How It Works" (#how-it-works)
-4. "Requirement Statuses" (#requirement-statuses)
-5. "Decision Categories" (#decision-categories)
-6. "Main Features" (#main-features)
-7. "Technology Stack" (#technology-stack)
-8. "System Architecture" (#system-architecture)
-9. "Project Structure" (#project-structure)
-10. "Run Locally" (#run-locally)
-11. "Backend Setup" (#backend-setup)
-12. "Frontend Setup" (#frontend-setup)
-13. "Configuration" (#configuration)
-14. "API Endpoints" (#api-endpoints)
-15. "Tests and Production Build" (#tests-and-production-build)
-16. "Deployment" (#deployment)
-17. "Limitations and Responsible Use" (#limitations-and-responsible-use)
-18. "Future Enhancements" (#future-enhancements)
-19. "Team" (#team)
-20. "License" (#license)
-
----
-
-Product Overview and Core Principle
+## Product Overview and Core Principle
 
 Core Principle:
 
@@ -56,15 +47,13 @@ The current MVP:
 - Uses serialized API requests to resolve replies and regenerate project briefs.
 - Provides an explicitly labeled Offline Demo Mode when the backend is unavailable.
 
----
-
-The Problem
+## The Problem
 
 Early-stage client inquiries are often incomplete or ambiguous.
 
 For example:
 
-"Build a modern, mobile-friendly website quickly."
+`Build a modern, mobile-friendly website quickly.`
 
 This request does not clearly explain:
 
@@ -89,11 +78,9 @@ This can lead to:
 
 PARALLAX addresses this problem by making every missing decision, assumption, contradiction, and vague phrase visible until sufficient evidence is available.
 
----
+## How It Works
 
-How It Works
-
-Step 1: Enter a Client Request
+### Step 1: Enter a Client Request
 
 Users can paste a client email, chat message, or discovery note containing 10–8,000 characters.
 
@@ -101,9 +88,9 @@ An optional project title and client name can also be provided.
 
 Users can alternatively load one of the three built-in sample inquiries.
 
-Step 2: AI-Based Candidate Extraction
+### Step 2: AI-Based Candidate Extraction
 
-The backend uses Gemini AI when "GEMINI_API_KEY" is configured.
+The backend uses Gemini AI when `GEMINI_API_KEY` is configured.
 
 The extraction process includes:
 
@@ -112,7 +99,7 @@ The extraction process includes:
 
 If Gemini is unavailable, the application uses a conservative fallback extractor.
 
-Step 3: Evidence Verification
+### Step 3: Evidence Verification
 
 The EvidenceVerifier checks:
 
@@ -125,7 +112,7 @@ The EvidenceVerifier checks:
 
 Only evidence that passes verification can support a confirmed requirement.
 
-Step 4: Identify Missing and Vague Requirements
+### Step 4: Identify Missing and Vague Requirements
 
 PARALLAX detects subjective expressions such as:
 
@@ -139,13 +126,13 @@ PARALLAX detects subjective expressions such as:
 
 These phrases are highlighted with explanations and clarification prompts.
 
-Step 5: Prioritize Scope Gaps
+### Step 5: Prioritize Scope Gaps
 
 The application assigns each unresolved requirement a priority score.
 
 Priority Formula:
 
-"Priority = A × (S + E)"
+`Priority = A × (S + E)`
 
 Where:
 
@@ -155,7 +142,7 @@ Where:
 
 Each factor is scored from 1 to 3.
 
-Step 6: Prepare Client Clarifications
+### Step 6: Prepare Client Clarifications
 
 Users can:
 
@@ -168,11 +155,11 @@ Users can:
 
 Available statuses:
 
-"Pending", "Asked", "Answered", "Deferred".
+`Pending`, `Asked`, `Answered`, `Deferred`.
 
 PARALLAX does not automatically send messages or emails.
 
-Step 7: Resolve Client Replies
+### Step 7: Resolve Client Replies
 
 Users can paste client responses against a selected requirement.
 
@@ -182,7 +169,7 @@ Only verified, non-vague, non-conflicting evidence can move a requirement to Con
 
 Working assumptions remain separate from confirmed requirements.
 
-Step 8: Generate the Project Brief
+### Step 8: Generate the Project Brief
 
 PARALLAX generates an editable Project Brief containing:
 
@@ -195,18 +182,17 @@ PARALLAX generates an editable Project Brief containing:
 
 Users can synchronize the brief with verified evidence and copy it in Markdown format.
 
----
-
-Requirement Statuses
+## Requirement Statuses
 
 Every decision slot is classified into one of three statuses.
 
-Status| Description| Default Ambiguity
-Confirmed| Supported by verified evidence and exactly one interpretation entailed in both passes.| 1
-Unclear| Evidence exists, but ambiguity, conflict, vague terms, or verification issues prevent confirmation.| 2
-Missing| No verified evidence supports the requirement.| 3
+| Status | Description | Default Ambiguity |
+| --- | --- | --- |
+| Confirmed | Supported by verified evidence and exactly one interpretation entailed in both passes. | 1 |
+| Unclear | Evidence exists, but ambiguity, conflict, vague terms, or verification issues prevent confirmation. | 2 |
+| Missing | No verified evidence supports the requirement. | 3 |
 
-Confirmed
+### Confirmed
 
 A requirement becomes Confirmed only when all five verification conditions are satisfied:
 
@@ -218,7 +204,7 @@ A requirement becomes Confirmed only when all five verification conditions are s
 
 Confirmed requirements are included in the Project Brief.
 
-Unclear
+### Unclear
 
 A requirement is Unclear when evidence exists but confirmation is blocked by:
 
@@ -231,7 +217,7 @@ A requirement is Unclear when evidence exists but confirmation is blocked by:
 
 Unclear requirements are excluded from confirmed scope.
 
-Missing
+### Missing
 
 A requirement is Missing when no verified evidence supports it.
 
@@ -239,32 +225,29 @@ Unverified, paraphrased, or incorrectly assigned evidence cannot change its stat
 
 Missing requirements are listed for clarification.
 
----
-
-Decision Categories
+## Decision Categories
 
 PARALLAX evaluates 15 configurable decision slots across nine categories.
 
-Category| Decision Slots
-Deliverable| Website purpose
-Strategy| Target audience
-Scope| Page count
-Design| Design style, branding assets
-Technical| Mobile responsiveness, integrations, SEO requirements, hosting and deployment
-Features| Required features, forms and interactions
-Content| Content responsibility, media responsibility
-Timeline| Deadline
-Operations| Maintenance and support
+| Category | Decision Slots |
+| --- | --- |
+| Deliverable | Website purpose |
+| Strategy | Target audience |
+| Scope | Page count |
+| Design | Design style, branding assets |
+| Technical | Mobile responsiveness, integrations, SEO requirements, hosting and deployment |
+| Features | Required features, forms and interactions |
+| Content | Content responsibility, media responsibility |
+| Timeline | Deadline |
+| Operations | Maintenance and support |
 
 The decision slot catalog is maintained in:
 
-"backend/app/core/decision_slots.py"
+`backend/app/core/decision_slots.py`
 
-Custom decision slot catalogs can be configured using "DECISION_SLOTS_CONFIG_PATH".
+Custom decision slot catalogs can be configured using `DECISION_SLOTS_CONFIG_PATH`.
 
----
-
-Main Features
+## Main Features
 
 1. Public Landing Page and Guided Workspace
 
@@ -301,7 +284,7 @@ The EvidenceVerifier rejects:
 
 Detects 12 default subjective terms:
 
-"modern", "simple", "attractive", "professional", "user-friendly", "easy to use", "fast", "quickly", "asap", "soon", "clean", "seamless".
+`modern`, `simple`, `attractive`, `professional`, `user-friendly`, `easy to use`, `fast`, `quickly`, `asap`, `soon`, `clean`, `seamless`.
 
 Each detected phrase includes its location, explanation, and clarification prompt.
 
@@ -382,47 +365,47 @@ The dashboard provides:
 
 Offline Demo Mode provides three sample inquiries for local demonstrations when the backend is unavailable.
 
----
+## Technology Stack
 
-Technology Stack
+### Frontend
 
-Frontend
+| Technology | Purpose |
+| --- | --- |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Vite | Development server and build tool |
+| Tailwind CSS 4 | Styling |
+| Lucide React | Icons |
+| Motion | Animations |
+| Express | Unified production runtime proxy |
+| Node.js 22+ | JavaScript runtime |
 
-Technology| Purpose
-React 19| User interface
-TypeScript| Type safety
-Vite| Development server and build tool
-Tailwind CSS 4| Styling
-Lucide React| Icons
-Motion| Animations
-Express| Unified production runtime proxy
-Node.js 22+| JavaScript runtime
+### Backend
 
-Backend
+| Technology | Purpose |
+| --- | --- |
+| Python 3.11+ | Backend runtime |
+| FastAPI | REST API framework |
+| Uvicorn | ASGI server |
+| Pydantic 2 | Request and response validation |
+| Google GenAI SDK | Gemini integration |
+| urllib.request | Gemini REST fallback |
+| pytest | Automated testing |
+| httpx | API testing |
+| Python unittest | Standard library testing |
 
-Technology| Purpose
-Python 3.11+| Backend runtime
-FastAPI| REST API framework
-Uvicorn| ASGI server
-Pydantic 2| Request and response validation
-Google GenAI SDK| Gemini integration
-urllib.request| Gemini REST fallback
-pytest| Automated testing
-httpx| API testing
-Python unittest| Standard library testing
+### Hosting and CI/CD
 
-Hosting and CI/CD
+| Service | Purpose |
+| --- | --- |
+| Netlify | Frontend hosting |
+| Vercel | Backend hosting |
+| GitHub | Source code management |
+| GitHub Actions | Continuous integration |
 
-Service| Purpose
-Netlify| Frontend hosting
-Vercel| Backend hosting
-GitHub| Source code management
-GitHub Actions| Continuous integration
+## System Architecture
 
----
-
-System Architecture
-
+```mermaid
 flowchart TD
     A["Browser SPA<br/>React + TypeScript + Vite"]
 
@@ -448,8 +431,9 @@ flowchart TD
     M --> N["Project Brief Service"]
 
     F --> O["Google Gemini API"]
+```
 
-Architecture Principles
+### Architecture Principles
 
 - Evidence-first requirement extraction.
 - Deterministic verification.
@@ -458,10 +442,9 @@ Architecture Principles
 - Human-controlled clarification workflow.
 - Stateless backend architecture.
 
----
+## Project Structure
 
-Project Structure
-
+```text
 PARALLAX/
 │
 ├── .github/
@@ -536,14 +519,13 @@ PARALLAX/
 ├── vite.config.ts
 ├── README.md
 └── bun.lock
+```
 
 Note: This is a representative project structure. Refer to the actual repository for the latest filenames and directories.
 
----
+## Run Locally
 
-Run Locally
-
-Prerequisites
+### Prerequisites
 
 Install:
 
@@ -554,89 +536,117 @@ Install:
 
 Verify installations:
 
+```bash
 node --version
 npm --version
 python --version
 git --version
+```
 
 1. Clone the Repository
 
+```bash
 git clone https://github.com/pateljulsi-oss/PARALLAX.git
 cd PARALLAX
+```
 
 2. Install Frontend Dependencies
 
+```bash
 npm install
+```
 
 3. Configure Environment Variables
 
-Create a ".env" file in the project root using ".env.example" as a reference.
+Create a `.env` file in the project root using `.env.example` as a reference.
 
 Add the required backend and frontend configuration.
 
 4. Configure Backend
 
+```bash
 cd backend
 python -m venv .venv
+```
 
 Activate the virtual environment.
 
 Windows:
 
+```bash
 .venv\Scripts\activate
+```
 
 Linux / macOS:
 
+```bash
 source .venv/bin/activate
+```
 
 Install Python dependencies:
 
+```bash
 pip install -r requirements.txt
+```
 
 5. Start the Application
 
 Return to the project root:
 
+```bash
 cd ..
+```
 
-Start the application using the development command configured in "package.json":
+Start the application using the development command configured in `package.json`:
 
+```bash
 npm run dev
+```
 
 Open the local URL displayed by Vite in your terminal.
 
----
-
-Backend Setup
+## Backend Setup
 
 The backend can run independently for development and API testing.
 
 Activate the Python virtual environment:
 
+```bash
 cd backend
 .venv\Scripts\activate
+```
 
 Install dependencies if not already installed:
 
+```bash
 pip install -r requirements.txt
+```
 
 Start the FastAPI application:
 
+```bash
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
+```
 
 Backend base URL:
 
+```bash
 http://127.0.0.1:8010
+```
 
 API documentation:
 
+```bash
 http://127.0.0.1:8010/docs
+```
 
 Health check:
 
+```bash
 http://127.0.0.1:8010/health
+```
 
-Standard Library Backend
+### Standard Library Backend
 
 PARALLAX also includes a zero-dependency parity server:
 
@@ -646,88 +656,101 @@ It uses Python's built-in HTTP server functionality and provides an alternative 
 
 Refer to the backend README and current configuration for its exact startup command.
 
----
-
-Frontend Setup
+## Frontend Setup
 
 The frontend uses React, TypeScript, and Vite.
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 Start development server:
 
+```bash
 npm run dev
+```
 
 Create a production build:
 
+```bash
 npm run build
+```
 
 Preview the production build:
 
+```bash
 npm run preview
+```
 
 The Vite configuration provides local API proxying and supports the configured backend execution mode.
 
----
-
-Configuration
+## Configuration
 
 PARALLAX uses environment variables for backend configuration and AI integration.
 
-Gemini Configuration
+### Gemini Configuration
 
-Variable| Description
-"GEMINI_API_KEY"| API key for Google Gemini
-"GEMINI_MODEL"| Gemini model identifier
-"DECISION_SLOTS_CONFIG_PATH"| Optional custom decision slot configuration
-"VAGUE_TERMS_CONFIG_PATH"| Optional custom vague-term configuration
+| Variable | Description |
+| --- | --- |
+| "GEMINI_API_KEY" | API key for Google Gemini |
+| "GEMINI_MODEL" | Gemini model identifier |
+| "DECISION_SLOTS_CONFIG_PATH" | Optional custom decision slot configuration |
+| "VAGUE_TERMS_CONFIG_PATH" | Optional custom vague-term configuration |
 
-Frontend Configuration
+### Frontend Configuration
 
-Variable| Description
-"VITE_API_BASE_URL"| Optional backend API base URL
+| Variable | Description |
+| --- | --- |
+| "VITE_API_BASE_URL" | Optional backend API base URL |
 
-Example Environment Configuration
+### Example Environment Configuration
 
+```bash
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=your_supported_gemini_model
+```
 
+```bash
 VITE_API_BASE_URL=http://127.0.0.1:8010
+```
 
 The example above is illustrative. Use the actual variable names and defaults supported by the current application configuration.
 
-Security Notes:
+### Security Notes
 
-- Never commit ".env" files.
+- Never commit `.env` files.
 - Never expose Gemini API keys in frontend code.
 - Store production secrets in hosting provider environment settings.
-- Use ".env.example" only for documenting variable names.
+- Use `.env.example` only for documenting variable names.
 - Do not share private API keys publicly.
 
----
-
-API Endpoints
+## API Endpoints
 
 PARALLAX provides REST API endpoints for analysis, reply resolution, and project brief generation.
 
-Method| Endpoint| Purpose
-GET| "/health"| Check backend availability
-POST| "/api/v1/analyze"| Analyze client project inquiries
-POST| "/api/v1/resolve"| Evaluate client replies
-POST| "/api/v1/brief"| Generate or synchronize Project Brief
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | "/health" | Check backend availability |
+| POST | "/api/v1/analyze" | Analyze client project inquiries |
+| POST | "/api/v1/resolve" | Evaluate client replies |
+| POST | "/api/v1/brief" | Generate or synchronize Project Brief |
 
 1. Health Check
 
+```bash
 GET /health
+```
 
 Checks whether the backend service is available.
 
 2. Analyze Client Request
 
+```bash
 POST /api/v1/analyze
 Content-Type: application/json
+```
 
 Purpose:
 
@@ -740,8 +763,10 @@ Purpose:
 
 3. Resolve Client Reply
 
+```bash
 POST /api/v1/resolve
 Content-Type: application/json
+```
 
 Purpose:
 
@@ -754,8 +779,10 @@ Purpose:
 
 4. Generate Project Brief
 
+```bash
 POST /api/v1/brief
 Content-Type: application/json
+```
 
 Purpose:
 
@@ -768,39 +795,47 @@ For exact request and response schemas, refer to the Pydantic models in:
 
 backend/app/models/schemas.py
 
-Interactive API documentation is available at the backend "/docs" endpoint when FastAPI is running.
+Interactive API documentation is available at the backend `/docs` endpoint when FastAPI is running.
 
----
-
-Tests and Production Build
+## Tests and Production Build
 
 PARALLAX includes automated tests for backend verification and frontend production readiness.
 
-Backend Tests
+### Backend Tests
 
 Activate the Python virtual environment:
 
+```bash
 cd backend
+```
 
 Run pytest:
 
+```bash
 pytest
+```
 
 Run Python unittest:
 
+```bash
 python -m unittest discover -s tests
+```
 
-Frontend Type Checking
+### Frontend Type Checking
 
 From the project root:
 
+```bash
 npx tsc --noEmit
+```
 
-Production Build
+### Production Build
 
+```bash
 npm run build
+```
 
-Continuous Integration
+### Continuous Integration
 
 The GitHub Actions workflow is located at:
 
@@ -814,13 +849,11 @@ The CI workflow is designed to validate:
 - TypeScript compilation.
 - Vite production build.
 
----
-
-Deployment
+## Deployment
 
 PARALLAX uses separate hosting services for the frontend and backend.
 
-Frontend Deployment
+### Frontend Deployment
 
 Platform: Netlify
 
@@ -830,7 +863,7 @@ https://parallaxscope.netlify.app/
 
 The frontend is built using Vite and deployed as a static web application.
 
-Backend Deployment
+### Backend Deployment
 
 Platform: Vercel
 
@@ -840,10 +873,12 @@ https://parallax-backend-two.vercel.app/
 
 The backend provides the API endpoints used by the frontend.
 
-Deployment Checklist
+### Deployment Checklist
 
 Before deployment:
 
 - Verify frontend production build.
 - Verify backend health endpoint.
-- Configure
+
+
+> **Note:** The source text provided for this README ended partway through the deployment checklist. The incomplete final bullet was removed rather than guessed. The remaining sections listed in the original contents page were not present in the supplied text.
